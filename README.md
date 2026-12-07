@@ -12,6 +12,8 @@ A free-first QR code design workspace by Eizora Labs. Create QR codes for websit
 - Export dimensions from 256px to 2048px
 - QR error-correction settings and quiet-zone toggle
 - PNG and SVG export
+- Local logo upload with adjustable centre placement
+- Client-side image handling (no logo upload to a server)
 - Responsive dark interface
 - No account, server upload, or paid API required
 
