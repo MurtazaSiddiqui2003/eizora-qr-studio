@@ -71,3 +71,13 @@ textarea.control { resize:vertical; min-height:86px; }
 .note { color:#68758a; font-size:10px; line-height:1.6; text-align:center; padding:0 20px 18px; }
 @media(max-width:850px) { .workspace { grid-template-columns:1fr; } .preview-panel { position:static; } .type-grid { grid-template-columns:repeat(3,1fr); } }
 @media(max-width:520px) { .topbar { padding:0 18px; height:66px; } .hero { padding:35px 18px 20px; } .workspace { padding:0 14px 40px; } .panel-body { padding:17px; } .panel-head { padding:17px; } .top-actions .status-text { display:none; } .two-col { grid-template-columns:1fr; } }
+.logo-upload-row { display:flex; align-items:center; gap:10px; margin-top:4px; }
+.logo-upload { min-height:40px; padding:0 14px; display:inline-flex; align-items:center; gap:8px; border:1px dashed #657cff; border-radius:10px; background:#536fff12; color:#b8c5ff; font-size:11px; font-weight:700; cursor:pointer; transition:.18s; }
+.logo-upload:hover { background:#536fff24; border-color:#91a3ff; }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.remove-logo { border:1px solid #394456; background:#171e29; color:#aab5c8; padding:9px 12px; border-radius:9px; font-size:10px; }
+.logo-size-control { margin-top:12px; }
+.logo-size-control .toggle-row { margin:0 0 8px; }
+.logo-size-control strong { color:#aebdff; font-size:11px; }
+.range-control { width:100%; accent-color:#718aff; }
+.logo-error { color:#ff9a9a; font-size:10px; margin-top:8px; }
