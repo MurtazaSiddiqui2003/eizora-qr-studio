@@ -38,6 +38,9 @@ export default function Home() {
   const [includeMargin, setIncludeMargin] = useState(true);
   const [caption, setCaption] = useState("SCAN ME");
   const [showCaption, setShowCaption] = useState(false);
+  const [logo, setLogo] = useState<string>("");
+  const [logoSize, setLogoSize] = useState(44);
+  const [logoError, setLogoError] = useState("");
   const svgRef = useRef<HTMLDivElement>(null);
 
   const value = useMemo(() => {
@@ -50,6 +53,16 @@ export default function Home() {
       case "text": return text || "Your message";
     }
   }, [type, url, security, ssid, password, hidden, name, organization, contactPhone, contactEmail, email, subject, message, phone, text]);
+
+  const handleLogoUpload = (file?: File) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { setLogoError("Please choose an image file."); return; }
+    if (file.size > 2 * 1024 * 1024) { setLogoError("Please use an image smaller than 2 MB."); return; }
+    const reader = new FileReader();
+    reader.onload = () => { setLogo(String(reader.result || "")); setLogoError(""); };
+    reader.onerror = () => setLogoError("Could not read that image. Try another file.");
+    reader.readAsDataURL(file);
+  };
 
   const downloadSvg = () => {
     const svg = svgRef.current?.querySelector("svg");
@@ -137,6 +150,16 @@ export default function Home() {
             <div className="section-label"><strong>02 / Finishing touch</strong><span>Optional label</span></div>
             <div className="toggle-row" style={{marginTop:0,marginBottom:13}}><span>Show a caption beneath the QR</span><button className={`switch ${showCaption ? "on" : ""}`} onClick={() => setShowCaption(!showCaption)} aria-label="Toggle caption" /></div>
             {showCaption && <input className="control" value={caption} onChange={e => setCaption(e.target.value)} placeholder="SCAN ME" />}
+            <div className="divider" />
+            <div className="section-label"><strong>03 / Brand identity</strong><span>Put your mark on it</span></div>
+            <div className="logo-upload-row">
+              <label className="logo-upload" htmlFor="qr-logo"><Sparkles size={15} /> {logo ? "Replace logo" : "Upload your logo"}</label>
+              <input id="qr-logo" className="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={e => handleLogoUpload(e.target.files?.[0])} />
+              {logo && <button className="remove-logo" type="button" onClick={() => { setLogo(""); const el = document.getElementById("qr-logo") as HTMLInputElement | null; if (el) el.value = ""; }}>Remove</button>}
+            </div>
+            <div className="hint">PNG, JPG, WebP or SVG · Maximum 2 MB. A transparent PNG works best.</div>
+            {logoError && <div className="logo-error">{logoError}</div>}
+            {logo && <div className="logo-size-control"><div className="toggle-row"><span>Logo size</span><strong>{logoSize}px</strong></div><input aria-label="Logo size" className="range-control" type="range" min="24" max="72" step="2" value={logoSize} onChange={e => setLogoSize(Number(e.target.value))} /></div>}
           </div>
         </div>
         <aside className="panel preview-panel">
@@ -144,7 +167,7 @@ export default function Home() {
           <div className="preview-stage">
             <div className="qr-card">
               <div className="qr-wrap" ref={svgRef}>
-                <QRCodeSVG value={value} size={Number(size)} bgColor={background} fgColor={foreground} level={level} includeMargin={includeMargin} style={{width:"100%",height:"auto"}} />
+                <QRCodeSVG value={value} size={Number(size)} bgColor={background} fgColor={foreground} level={level} includeMargin={includeMargin} imageSettings={logo ? { src: logo, width: logoSize, height: logoSize, excavate: true } : undefined} style={{width:"100%",height:"auto"}} />
               </div>
               {showCaption && <div className="qr-caption">{caption || "SCAN ME"}</div>}
               <div className="qr-subcaption">POWERED BY EIZORA QR STUDIO</div>
